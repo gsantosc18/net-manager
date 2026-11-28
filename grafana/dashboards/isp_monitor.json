@@ -709,12 +709,120 @@
       "type": "stat"
     },
     {
+      "datasource": "Prometheus",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "showPoints": "auto",
+            "spanNulls": false
+          },
+          "unit": "Mbps"
+        }
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 20
+      },
+      "id": 24,
+      "options": {
+        "legend": {
+          "calcs": [
+            "min",
+            "mean",
+            "max",
+            "last"
+          ],
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "expr": "max by (wan) (isp_download_mbps{wan=\"wan1\"} > 0)",
+          "legendFormat": "__WAN1_NAME__ (Download)",
+          "refId": "A"
+        },
+        {
+          "expr": "max by (wan) (isp_download_mbps{wan=\"wan2\"} > 0)",
+          "legendFormat": "__WAN2_NAME__ (Download)",
+          "refId": "B"
+        }
+      ],
+      "title": "Hist\u00f3rico de Download (Mbps)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "showPoints": "auto",
+            "spanNulls": false
+          },
+          "unit": "Mbps"
+        }
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 20
+      },
+      "id": 25,
+      "options": {
+        "legend": {
+          "calcs": [
+            "min",
+            "mean",
+            "max",
+            "last"
+          ],
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "expr": "max by (wan) (isp_upload_mbps{wan=\"wan1\"} > 0)",
+          "legendFormat": "__WAN1_NAME__ (Upload)",
+          "refId": "A"
+        },
+        {
+          "expr": "max by (wan) (isp_upload_mbps{wan=\"wan2\"} > 0)",
+          "legendFormat": "__WAN2_NAME__ (Upload)",
+          "refId": "B"
+        }
+      ],
+      "title": "Hist\u00f3rico de Upload (Mbps)",
+      "type": "timeseries"
+    },
+    {
       "collapsed": false,
       "gridPos": {
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 20
+        "y": 28
       },
       "id": 101,
       "title": "Comparativo de Rapidez e Estabilidade",
@@ -737,7 +845,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 21
+        "y": 29
       },
       "id": 70,
       "options": {
@@ -784,7 +892,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 21
+        "y": 29
       },
       "id": 7,
       "options": {
@@ -832,7 +940,7 @@
         "h": 7,
         "w": 12,
         "x": 0,
-        "y": 29
+        "y": 37
       },
       "id": 8,
       "options": {
@@ -879,7 +987,7 @@
         "h": 7,
         "w": 12,
         "x": 12,
-        "y": 29
+        "y": 37
       },
       "id": 9,
       "options": {
@@ -925,5 +1033,5 @@
   "timezone": "browser",
   "title": "Painel de Qualidade das Conex\u00f5es de Internet",
   "uid": "isp-monitoring-overview",
-  "version": 7
+  "version": 8
 }
