@@ -44,11 +44,11 @@ class HealthScorer:
     ) -> float:
         """
         Calcula a pontuação de qualidade instantânea de 0.0 a 100.0.
-        Modelo Equilibrado (Aprovado pelo Usuário):
+        Modelo Focado em Download e Estabilidade:
         - Perda de Pacotes (peso 30%): penalidade exponencial
+        - Velocidade Real (peso 30%): Download (95%, teto 500 Mbps) e Upload (5%, teto mínimo 30 Mbps)
         - Latência (peso 25%): pontuação proporcional (0 a 100)
-        - Jitter/Oscilação (peso 20%): pontuação proporcional (0 a 100)
-        - Velocidade Real (peso 25%): Download (75%) e Upload (25%)
+        - Jitter/Oscilação (peso 15%): pontuação proporcional (0 a 100)
         """
         if not ping.is_available or ping.packet_loss_pct >= 95.0:
             return 0.0
@@ -104,28 +104,26 @@ class HealthScorer:
             else:
                 score_down = max(0.0, download_mbps * 0.75)
 
-            # Upload
+            # Upload (peso mínimo de 5% apenas como piso de saúde — teto em 30 Mbps)
             if upload_mbps is not None and upload_mbps > 0:
-                if upload_mbps >= 150.0:
+                if upload_mbps >= 30.0:
                     score_up = 100.0
-                elif upload_mbps >= 100.0:
-                    score_up = 85.0 + ((upload_mbps - 100.0) * 0.3)
-                elif upload_mbps >= 50.0:
-                    score_up = 65.0 + ((upload_mbps - 50.0) * 0.4)
-                elif upload_mbps >= 20.0:
-                    score_up = 40.0 + ((upload_mbps - 20.0) * 0.83)
+                elif upload_mbps >= 15.0:
+                    score_up = 70.0 + ((upload_mbps - 15.0) * 2.0)
+                elif upload_mbps >= 5.0:
+                    score_up = 30.0 + ((upload_mbps - 5.0) * 4.0)
                 else:
-                    score_up = max(0.0, upload_mbps * 2.0)
-                score_speed = (score_down * 0.75) + (score_up * 0.25)
+                    score_up = max(0.0, upload_mbps * 6.0)
+                score_speed = (score_down * 0.95) + (score_up * 0.05)
             else:
                 score_speed = score_down
 
-            # Ponderação completa (30% Perda, 25% Latência, 20% Jitter, 25% Velocidade)
+            # Ponderação completa (30% Perda, 30% Velocidade/Download, 25% Latência, 15% Jitter)
             instant_score = (
                 (score_loss * 0.30) +
+                (score_speed * 0.30) +
                 (score_latency * 0.25) +
-                (score_jitter * 0.20) +
-                (score_speed * 0.25)
+                (score_jitter * 0.15)
             )
         else:
             # Fallback antes da primeira medição de velocidade (40% Perda, 35% Latência, 25% Jitter)
