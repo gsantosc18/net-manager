@@ -22,7 +22,7 @@ class MonitorConfig:
     flapping_confirmation_cycles: int = int(os.getenv("FLAPPING_CONFIRM_CYCLES", "3"))
 
     # Configurações do Roteador ER605 e Failover Automático
-    er605_host: str = os.getenv("ER605_HOST", "192.168.10.1")
+    er605_host: str = os.getenv("ER605_HOST", "")
     er605_user: str = os.getenv("ER605_USER", "")
     er605_pass: str = os.getenv("ER605_PASS", "")
     failover_enabled: bool = os.getenv("FAILOVER_ENABLED", "true").lower() == "true"
@@ -34,14 +34,14 @@ class MonitorConfig:
             id="wan1",
             name=os.getenv("WAN1_NAME", "Operadora 1"),
             target_ip=os.getenv("WAN1_TARGET", "8.8.8.8"),
-            gateway_ip="192.168.0.1",
+            gateway_ip=os.getenv("WAN1_GATEWAY", ""),
             interface_label="WAN"
         ),
         "wan2": WANConfig(
             id="wan2",
             name=os.getenv("WAN2_NAME", "Operadora 2"),
             target_ip=os.getenv("WAN2_TARGET", "8.8.4.4"),
-            gateway_ip="192.168.1.254",
+            gateway_ip=os.getenv("WAN2_GATEWAY", ""),
             interface_label="WAN/LAN1"
         )
     })

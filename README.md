@@ -30,7 +30,7 @@ Sistema desenvolvido para monitorar individualmente duas conexões de internet r
 
 | Serviço | Link de Acesso | Credenciais |
 |---|---|---|
-| **Painel Grafana** | [http://localhost:3030](http://localhost:3030) | Usuário: `admin` / Senha: `admin` |
+| **Painel Grafana** | [http://localhost:3030](http://localhost:3030) | Configurado via `.env` (`GF_SECURITY_ADMIN_USER` / `GF_SECURITY_ADMIN_PASSWORD`) |
 | **Prometheus** | [http://localhost:9090](http://localhost:9090) | Acesso direto |
 | **Métricas Brutas** | [http://localhost:8010/metrics](http://localhost:8010/metrics) | Acesso direto |
 

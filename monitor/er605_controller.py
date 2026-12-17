@@ -1,5 +1,6 @@
 import json
 import logging
+import os
 import ssl
 import time
 import urllib.parse
@@ -16,9 +17,9 @@ class ER605Controller:
     """
 
     def __init__(self, host: str = "", username: str = "", password: str = ""):
-        self.host = host
-        self.username = username
-        self.password = password
+        self.host = host or os.getenv("ER605_HOST", "")
+        self.username = username or os.getenv("ER605_USER", "")
+        self.password = password or os.getenv("ER605_PASS", "")
         self.stok: Optional[str] = None
         self._cookie_jar = http.cookiejar.CookieJar()
         
@@ -43,6 +44,9 @@ class ER605Controller:
 
     def login(self) -> bool:
         """Autentica no ER605 obtendo token de sessão (stok) e cookie sysauth"""
+        if not self.host or not self.username or not self.password:
+            logger.error("Credenciais do ER605 não configuradas. Defina ER605_HOST, ER605_USER e ER605_PASS no .env.")
+            return False
         try:
             # 1. Obter uptime do roteador (usado como salt da senha)
             req_lang = urllib.request.Request(
